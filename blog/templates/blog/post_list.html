@@ -1,19 +1,13 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Nichole's Blog</title>
-</head>
-<body>
-    <h1>Nichole's Django Blog</h1>
+{% extends 'blog/base.html' %}
 
+{% block content %}
     {% for post in posts %}
-        <article>
-            <h2>{{ post.title }}</h2>
+        <div class="post">
             <p>Published: {{ post.published_date }}</p>
+            <h2>{{ post.title }}</h2>
             <p>{{ post.text|linebreaksbr }}</p>
-        </article>
+        </div>
     {% empty %}
         <p>No published posts are available yet.</p>
     {% endfor %}
-</body>
-</html>
+{% endblock %}
